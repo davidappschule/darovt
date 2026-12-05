@@ -1,7 +1,7 @@
 /* DaRo VT – darovt.de */
 :root{
   --bg:#fbf8f3; --bg2:#f1ebe1; --line:#e4dccf; --ink:#24211c; --ink2:#575148; --ink3:#857d71;
-  --gold:#94650f; --gold2:#e8b84a; --gold3:#d9a63a; --white:#ffffff;
+  --gold:#c48a1e; --gold2:#c48a1e; --gold3:#ab7614; --white:#ffffff;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
   --w:1080px;
@@ -17,7 +17,7 @@ a{color:inherit}
 .top{border-bottom:1px solid var(--line)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.logo span{color:#c48a1e}
+.logo span{color:var(--gold)}
 .menu{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
 .menu a{text-decoration:none;color:var(--ink2)}
 .menu a:hover,.menu a[aria-current]{color:var(--ink)}
@@ -26,12 +26,12 @@ a{color:inherit}
 
 /* Start */
 .hero{padding-top:56px}
-.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 h1{font-size:clamp(36px,6.4vw,64px);line-height:1.05;letter-spacing:-.025em;margin:12px 0 18px;font-weight:800;max-width:14ch}
 .lead{font-size:clamp(17px,2.1vw,20px);color:var(--ink2);max-width:36em;margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
 .btn{display:inline-block;padding:12px 20px;border-radius:8px;background:var(--white);text-decoration:none;font-weight:600;font-size:16px;border:1px solid var(--line);color:var(--ink)}
-.btn.gold{background:var(--gold2);border-color:var(--gold2);color:#231a05}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1f1709}
 .btn:hover{border-color:var(--ink3)}
 .btn.gold:hover{background:var(--gold3);border-color:var(--gold3)}
 .heroimg{border-radius:4px;aspect-ratio:16/8;object-fit:cover;width:100%;background:var(--bg2)}
@@ -60,7 +60,7 @@ p{margin:0 0 14px}
 .ablauf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
 .ablauf li{padding:20px 20px 20px 0;border-right:1px solid var(--line);margin-right:20px}
 .ablauf li:last-child{border-right:0;margin-right:0}
-.ablauf b{display:block;font-family:var(--mono);color:var(--gold);font-size:13px;font-weight:500;margin-bottom:6px}
+.ablauf b{display:block;font-family:var(--mono);color:var(--ink);font-size:13px;font-weight:500;margin-bottom:6px}
 .ablauf span{color:var(--ink2);font-size:16px}
 @media (max-width:820px){
   .ablauf{grid-template-columns:1fr}
@@ -113,7 +113,17 @@ footer a:hover{color:var(--ink)}
 
 /* Buchung */
 .zu{padding:90px 0 20px;max-width:620px}
-.zu .lock{font-family:var(--mono);font-size:13px;color:var(--gold);border:1px solid var(--line);background:var(--white);display:inline-block;padding:3px 9px;border-radius:4px}
+.zu .lock{font-family:var(--mono);font-size:13px;color:var(--ink2);border:1px solid var(--line);background:var(--white);display:inline-block;padding:3px 9px;border-radius:4px}
 
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Passwort-Sperre */
+html.gate body>*:not(.gatebox){display:none!important}
+.gatebox{min-height:100vh;display:grid;place-items:center;padding:24px}
+.gatebox form{width:100%;max-width:340px}
+.gatebox .logo{font-size:30px;display:block;margin-bottom:6px}
+.gatebox p{color:var(--ink2);font-size:16px;margin:0 0 22px}
+.gatebox input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+.gatebox button{width:100%;margin-top:10px;cursor:pointer;font:inherit}
+.gatebox .err{color:#b3261e;font-size:15px;min-height:22px;margin-top:8px}
