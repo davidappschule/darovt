@@ -3,26 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DaRo VT · Veranstaltungstechnik</title>
-<meta name="description" content="DaRo VT, Veranstaltungstechnik. Die Webseite ist im Aufbau.">
-<style>
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:#0d0f14;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
-.beam{position:fixed;top:-20vh;left:50%;width:70vmin;height:140vh;transform:translateX(-50%);background:radial-gradient(ellipse at top,rgba(255,236,200,.22),rgba(255,236,200,0) 65%);pointer-events:none}
-main{position:relative;text-align:center;padding:24px}
-h1{font-size:clamp(44px,10vw,88px);font-weight:800;letter-spacing:-.03em;margin:0;line-height:1}
-h1 span{color:#ffcf6b}
-.sub{font-size:clamp(15px,2.6vw,19px);letter-spacing:.18em;text-transform:uppercase;color:#a9adb8;margin:14px 0 36px}
-p{font-size:17px;color:#d7d9de;margin:0}
-</style>
+<title>DaRo VT · Licht und Ton für Feiern in Bonn und Umgebung</title>
+<meta name="description" content="Licht- und Tontechnik für runde Geburtstage, Hochzeiten, Jubiläen und Vereinsfeste in Alfter, Bonn und Umgebung. Mit Aufbau und Betreuung oder zum Selbstabholen. Dazu 3D-Druck.">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="beam"></div>
+
+<header class="top">
+  <div class="w">
+    <a class="logo" href="./">Da<span>Ro</span> VT</a>
+    <nav class="menu" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#ich">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="soon" href="buchung.html">Buchung<small>bald</small></a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<h1>Da<span>Ro</span> VT</h1>
-<div class="sub">Veranstaltungstechnik</div>
-<p>Hier entsteht gerade unsere Webseite.</p>
+  <div class="w hero">
+    <div class="kicker">Veranstaltungstechnik aus Alfter</div>
+    <h1>Licht und Ton für Ihre Feier.</h1>
+    <p class="lead">Für runde Geburtstage, Hochzeiten, Jubiläen und Vereinsfeste. Ich bringe die Technik mit, baue auf, betreue den Abend und baue danach wieder ab. Sie kümmern sich um Ihre Gäste.</p>
+    <div class="cta">
+      <a class="btn gold" href="https://wa.me/4915156023181" rel="noopener">Per WhatsApp anfragen</a>
+      <a class="btn" href="tel:+4915156023181">0151 56023181</a>
+    </div>
+    <img class="heroimg" src="img/start.jpg" alt="Festlich beleuchteter Saal bei einer Feier" width="1600" height="800">
+  </div>
+
+  <section id="leistungen">
+    <div class="w">
+      <div class="kicker">Leistungen</div>
+      <h2>Was ich mache</h2>
+      <div class="leist">
+        <article>
+          <div class="name">Licht<small>Raum, Tanzfläche, Bühne</small></div>
+          <div>
+            <p>Warmes, stimmungsvolles Licht für den Raum beim Essen. Und wenn später getanzt wird, gerne auch bunter. Ich stimme alles vorher auf Ihren Raum ab.</p>
+            <p class="tech">Raumlicht · Tanzflächenlicht · Bühnenlicht</p>
+          </div>
+          <img src="img/licht.jpg" alt="Lichttechnik im Einsatz" width="800" height="600" loading="lazy">
+        </article>
+        <article>
+          <div class="name">Ton<small>Reden, Musik, Live</small></div>
+          <div>
+            <p>Reden und Ansprachen gut verständlich bis in die letzte Reihe, Musik in angenehmer Lautstärke. Mit Funkmikrofon, damit jeder einfach sprechen kann.</p>
+            <p class="tech">Lautsprecher · Funkmikrofone · Mischpult</p>
+          </div>
+          <img src="img/ton.jpg" alt="Mischpult und Boxen" width="800" height="600" loading="lazy">
+        </article>
+        <article>
+          <div class="name">Komplett<small>Licht und Ton mit mir</small></div>
+          <div>
+            <p>Beides zusammen, und ich bin den ganzen Abend vor Ort. Wenn eine Rede ansteht, die Musik leiser soll oder jemand spontan etwas vortragen möchte, kümmere ich mich darum.</p>
+            <p class="tech">Aufbau · Betreuung · Abbau</p>
+          </div>
+          <img src="img/komplett.jpg" alt="Aufbau vor einer Veranstaltung" width="800" height="600" loading="lazy">
+        </article>
+        <article>
+          <div class="name">Vermietung<small>Zum Selbstabholen</small></div>
+          <div>
+            <p>Sie brauchen nur zwei Boxen oder ein paar Scheinwerfer? Dann holen Sie die Technik in Alfter ab. Ich zeige Ihnen bei der Übergabe kurz, wie alles angeschlossen wird.</p>
+            <p class="tech">Tagesmiete · Wochenende · Lieferung auf Anfrage</p>
+          </div>
+          <img src="img/vermietung.jpg" alt="Technik bereit zur Abholung" width="800" height="600" loading="lazy">
+        </article>
+        <article>
+          <div class="name">3D-Druck<small>Einzelteile und Kleinserien</small></div>
+          <div>
+            <p>Halterungen, Ersatzteile, Gehäuse oder Modelle. Schicken Sie mir eine Datei oder eine Skizze mit Maßen, und ich sage Ihnen, was geht und was es kostet.</p>
+            <p class="tech">Kunststoff · auch mehrfarbig</p>
+          </div>
+          <img src="img/3d-druck.jpg" alt="3D-gedrucktes Teil" width="800" height="600" loading="lazy">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="w">
+      <div class="kicker">Ablauf</div>
+      <h2>So läuft es ab</h2>
+      <ol class="ablauf">
+        <li><b>1 Anfrage</b><span>Kurz schreiben: Datum, Ort, ungefähr wie viele Gäste und was Sie sich vorstellen.</span></li>
+        <li><b>2 Angebot</b><span>Sie bekommen von mir ein festes Angebot. Ohne versteckte Kosten.</span></li>
+        <li><b>3 Der Abend</b><span>Ich komme rechtzeitig, baue auf, teste alles und bin vor Ort, solange Sie mich brauchen.</span></li>
+        <li><b>4 Bezahlung</b><span>Erst nach der Veranstaltung, bar oder per Überweisung. Auf Wunsch mit Rechnung.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projekte">
+    <div class="w">
+      <div class="kicker">Projekte</div>
+      <h2>Ein paar Einsätze</h2>
+      <div class="proj">
+        <figure><img src="img/projekt-1.jpg" alt="Projekt 1" width="1200" height="900" loading="lazy"><figcaption>60. Geburtstag<span>Alfter · 2026</span></figcaption></figure>
+        <figure><img src="img/projekt-2.jpg" alt="Projekt 2" width="800" height="600" loading="lazy"><figcaption>Goldene Hochzeit<span>Bonn · 2026</span></figcaption></figure>
+        <figure><img src="img/projekt-3.jpg" alt="Projekt 3" width="800" height="600" loading="lazy"><figcaption>Sommerfest im Garten<span>Bornheim · 2026</span></figcaption></figure>
+        <figure><img src="img/projekt-4.jpg" alt="Projekt 4" width="800" height="600" loading="lazy"><figcaption>50. Geburtstag<span>Bonn · 2026</span></figcaption></figure>
+        <figure><img src="img/projekt-5.jpg" alt="Projekt 5" width="800" height="600" loading="lazy"><figcaption>Vereinsfest<span>Alfter · 2026</span></figcaption></figure>
+        <figure><img src="img/projekt-6.jpg" alt="Projekt 6" width="800" height="600" loading="lazy"><figcaption>Firmenjubiläum<span>Rhein-Sieg-Kreis · 2026</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="ich">
+    <div class="w ich">
+      <img src="img/david.jpg" alt="David Rottschäfer" width="640" height="800" loading="lazy">
+      <div>
+        <div class="kicker">Über mich</div>
+        <h2>Hallo, ich bin David.</h2>
+        <p>Ich mache gerade meine Ausbildung zur Fachkraft für Veranstaltungstechnik in Bonn. Dort arbeite ich mit großen Bühnen, Verfolgern und Funkstrecken. Mit DaRo VT mache ich das Gleiche eine Nummer kleiner: runde Geburtstage, Hochzeiten, Jubiläen und Vereinsfeste.</p>
+        <p>Mir ist wichtig, dass am Abend nichts schiefgeht. Deshalb teste ich alles vor dem Einlass, verlege Kabel ordentlich und nehme mir Zeit für Absprachen vorher. Und wenn die Feier vorbei ist, sieht der Raum wieder so aus wie vorher.</p>
+        <p class="muted">DaRo steht übrigens für <strong>Da</strong>vid <strong>Ro</strong>ttschäfer, VT für Veranstaltungstechnik.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="w">
+      <div class="kicker">Kontakt</div>
+      <h2>Anfragen</h2>
+      <p class="muted" style="max-width:36em">Am schnellsten erreichen Sie mich per WhatsApp. Anrufen geht natürlich genauso. Ich bin in Alfter, Bonn und Umgebung unterwegs. Weiter weg? Fragen Sie einfach.</p>
+      <div class="kontakt">
+        <a href="https://wa.me/4915156023181" rel="noopener"><small>WhatsApp</small><strong>Nachricht schreiben</strong></a>
+        <a href="tel:+4915156023181"><small>Telefon</small><strong>0151 56023181</strong></a>
+        <a href="mailto:david.rottschaefer@gmail.com"><small>E-Mail</small><strong>david.rottschaefer@gmail.com</strong></a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="w">
+    <span>DaRo VT · David Rottschäfer · Alfter</span>
+    <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
