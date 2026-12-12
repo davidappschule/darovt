@@ -20,14 +20,14 @@
     var box = document.createElement("div");
     box.className = "gatebox";
     box.innerHTML = '<form><span class="logo">Da<span>Ro</span> VT</span><p>Diese Seite ist noch nicht öffentlich.</p>' +
-      '<input type="password" placeholder="Passwort" autocomplete="current-password" aria-label="Passwort" required>' +
+      '<input type="password" placeholder="Passwort" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passwort" required>' +
       '<button class="btn gold" type="submit">Öffnen</button><div class="err" role="alert"></div></form>';
     document.body.appendChild(box);
     var f = box.querySelector("form"), inp = box.querySelector("input"), err = box.querySelector(".err");
     inp.focus();
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      crypto.subtle.digest("SHA-256", new TextEncoder().encode(inp.value)).then(function (d) {
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(inp.value.trim())).then(function (d) {
         if (hex(d) === H) {
           try { localStorage.setItem(K, H); } catch (e) {}
           box.remove();
