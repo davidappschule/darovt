@@ -96,8 +96,11 @@ h3.zwischen{margin:0 0 14px}
 .fragen details p{color:var(--grau);padding-right:40px}
 
 /* Über mich */
-.ich{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.ich img{border-radius:6px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ich{max-width:760px}
+.leist{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.leist img{width:100%;height:auto;border-radius:6px}
+.punkt{border-top:1px solid var(--linie);padding-top:16px;margin-top:16px}
+.punkt p{color:var(--grau);margin:0}
 
 /* Kontakt */
 .kontakt{background:var(--dunkel);color:#fff;padding:76px 0}
@@ -142,7 +145,7 @@ footer a:hover{text-decoration:underline}
   .menu{display:none;position:absolute;top:66px;left:0;right:0;background:var(--schwarz);flex-direction:column;gap:0;padding:6px 22px 16px;border-top:1px solid #222}
   .menu.offen{display:flex}
   .menu a{padding:12px 0;border-bottom:1px solid #222}
-  .intro .w,.kontakt .w,.ich{grid-template-columns:1fr;gap:24px}
+  .intro .w,.kontakt .w,.leist{grid-template-columns:1fr;gap:24px}
   .karten,.schritte{grid-template-columns:1fr}
   .pakete{grid-template-columns:1fr}
   .daten{border-left:0;padding-left:0;border-top:1px solid #333;padding-top:24px}
