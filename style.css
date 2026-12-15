@@ -61,6 +61,10 @@ p{margin:0 0 1em}
 .karte div{padding:20px 22px 8px}
 .karte p{color:var(--grau)}
 
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.galerie img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.galerie .breit{grid-column:1/-1;aspect-ratio:2/1}
+
 /* Preise */
 .pakete{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:50px}
 .paket{background:#fff;border:1px solid var(--linie);border-radius:6px;padding:28px}
@@ -146,7 +150,7 @@ footer a:hover{text-decoration:underline}
   .menu.offen{display:flex}
   .menu a{padding:12px 0;border-bottom:1px solid #222}
   .intro .w,.kontakt .w,.leist{grid-template-columns:1fr;gap:24px}
-  .karten,.schritte{grid-template-columns:1fr}
+  .karten,.schritte,.galerie{grid-template-columns:1fr}
   .pakete{grid-template-columns:1fr}
   .daten{border-left:0;padding-left:0;border-top:1px solid #333;padding-top:24px}
   .sec,.kontakt{padding:56px 0}
