@@ -139,6 +139,7 @@ footer a:hover{text-decoration:underline}
 .bform textarea{min-height:110px;resize:vertical}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .bfehler{color:#b3261e;font-weight:600;min-height:1em}
+.bok{background:#e8f5e9;border:1px solid #9ccc9f;color:#1b5e20;padding:12px 14px;border-radius:4px;font-weight:600}
 .bhint{font-size:.92rem;color:var(--grau);margin-top:18px}
 .bu .knoepfe .btn{color:var(--text)}
 

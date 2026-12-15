@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <script src="gate.js?v=5"></script>
 </head>
 <body>
@@ -30,12 +30,16 @@
 <main class="seite">
 <div class="w bu">
   <h1>Feier anfragen</h1>
-  <p class="lead">Tippen Sie kurz ein, worum es geht. Danach schicken Sie die Anfrage per WhatsApp oder E-Mail ab. Sie bekommen von mir ein schriftliches Angebot mit Festpreis.</p>
+  <p class="lead">Tippen Sie kurz ein, worum es geht, und schicken Sie die Anfrage ab. Ich melde mich mit einem Angebot zum Festpreis.</p>
 
   <form class="bform" id="bf" novalidate>
     <label>Ihr Name
       <input name="name" autocomplete="name" placeholder="Vor- und Nachname">
     </label>
+    <label>Telefon oder E-Mail <small>damit ich Ihnen antworten kann</small>
+      <input name="kontakt" autocomplete="email" placeholder="zum Beispiel 0170 1234567">
+    </label>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <div class="zwei">
       <label>Datum der Feier
         <input name="datum" placeholder="zum Beispiel 17.04.2027">
@@ -68,10 +72,12 @@
     </label>
     <p class="bfehler" id="bfehler" role="alert"></p>
     <div class="knoepfe">
-      <button class="btn gelb" type="button" id="bwa">Per WhatsApp senden</button>
-      <button class="btn" type="button" id="bmail">Per E-Mail senden</button>
+      <button class="btn gelb" type="button" id="bdirekt">Anfrage senden</button>
+      <button class="btn" type="button" id="bwa">Per WhatsApp</button>
+      <button class="btn" type="button" id="bmail">Mit E-Mail-App</button>
     </div>
-    <p class="bhint">Die Angaben bleiben auf Ihrem Gerät. Erst wenn Sie in WhatsApp oder in Ihrer E-Mail-App auf Senden tippen, erreicht mich die Nachricht. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    <p class="bok" id="bok" role="status" hidden></p>
+    <p class="bhint">"Anfrage senden" schickt Ihre Angaben direkt an mich, ohne dass sich eine andere App öffnet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
   </form>
 
   <p class="muted" style="margin-top:34px">Lieber anrufen? <a href="tel:+4915156023181">0151 56023181</a></p>
@@ -97,6 +103,7 @@
     if (v("ort")) z.push("Ort: " + v("ort"));
     if (v("gaeste")) z.push("Gäste: ca. " + v("gaeste"));
     if (v("plan")) z.push("Geplant: " + v("plan"));
+    if (v("kontakt")) z.push("Kontakt: " + v("kontakt"));
     z.push("", "Viele Grüße", v("name"));
     return z.join("\n");
   }
@@ -109,6 +116,26 @@
     fe.textContent = "";
     return true;
   }
+  var bd = document.getElementById("bdirekt"), ok = document.getElementById("bok");
+  bd.addEventListener("click", function () {
+    if (!pruefen()) return;
+    if (!(f.elements.kontakt.value || "").trim()) { fe.textContent = "Bitte Telefon oder E-Mail eintragen, damit ich antworten kann."; return; }
+    if (f.elements._honey.value) return;
+    bd.disabled = true; bd.textContent = "Wird gesendet …";
+    var k = f.elements.kontakt.value.trim(), body = { _subject: "Anfrage Feier am " + f.elements.datum.value.trim() + " (darovt.de)", _template: "box", _captcha: "false", Anfrage: text() };
+    if (/@/.test(k)) body._replyto = k;
+    fetch("https://formsubmit.co/ajax/david.rottschaefer@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (String(d.success) !== "true") throw new Error();
+        f.reset(); ok.hidden = false; ok.textContent = "Danke, Ihre Anfrage ist angekommen. Ich melde mich bald bei Ihnen.";
+        bd.textContent = "Gesendet";
+      })
+      .catch(function () {
+        bd.disabled = false; bd.textContent = "Anfrage senden";
+        fe.textContent = "Das Senden hat nicht geklappt. Bitte per WhatsApp oder E-Mail-App schicken, oder rufen Sie an.";
+      });
+  });
   document.getElementById("bwa").addEventListener("click", function () {
     if (!pruefen()) return;
     window.location.href = "https://wa.me/4915156023181?text=" + encodeURIComponent(text());
