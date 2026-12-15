@@ -1,171 +1,140 @@
-/* DaRo VT – darovt.de */
+/* DaRo VT. Schriften liegen im Ordner fonts (Barlow, SIL Open Font License) */
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+
 :root{
-  --bg:#fbf8f3; --bg2:#f1ebe1; --line:#e4dccf; --ink:#24211c; --ink2:#575148; --ink3:#736b5f;
-  --gold:#c48a1e; --gold2:#c48a1e; --gold3:#ab7614; --white:#ffffff;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
-  --w:1080px;
+  --papier:#ecedea;
+  --tinte:#16171a;
+  --gaffa:#222427;
+  --kreide:#f3f3ef;
+  --spike:#f2c200;
+  --grau:#4f5358;
+  --fokus:#1f4fd8;
+  --kopf:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --text:"Barlow","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 1.125rem/1.55 var(--text)}
+::selection{background:var(--spike);color:var(--tinte)}
 img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-.w{max-width:var(--w);margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--tinte)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+.muted{color:var(--grau)}
+h1,h2,h3{margin:0;font-weight:700}
+h1,h2{font-family:var(--kopf);letter-spacing:-.005em;line-height:.95}
+h1{font-size:clamp(3.6rem,13.5vw,8.6rem)}
+h2{font-size:clamp(2.3rem,6vw,3.1rem)}
+h3{font-family:var(--text);font-weight:600;font-size:1.2rem;line-height:1.3}
+p{margin:0 0 1em}
+
+/* Klebeband: Beschriftung wie auf Gaffa mit Marker */
+.tape{display:inline-block;background:var(--gaffa);color:var(--kreide);font-family:var(--kopf);font-weight:600;line-height:1.05;padding:.28em .8em .3em;
+  clip-path:polygon(0 0,100% 0,calc(100% - 3px) 18%,100% 38%,calc(100% - 4px) 58%,100% 80%,calc(100% - 2px) 100%,0 100%,3px 78%,0 56%,4px 34%,0 16%)}
 
 /* Kopf */
-.top{border-bottom:1px solid var(--line)}
-.top .w{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.logo span{color:var(--gold)}
-.menu{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
-.menu a{text-decoration:none;color:var(--ink2)}
-.menu a:hover,.menu a[aria-current]{color:var(--ink)}
-.menu .soon{color:var(--ink3)}
-.menu .soon small{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.top .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:20px;padding-bottom:6px}
+.logo{font-size:1.9rem;text-decoration:none;transform:rotate(-1.2deg);letter-spacing:.01em}
+.logo:hover{color:var(--spike)}
+.menu{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:500;font-size:1.05rem}
+.menu a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.menu a:hover,.menu a[aria-current]{border-bottom-color:var(--tinte)}
 
-/* Start */
-.hero{padding-top:56px}
-.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-h1{font-size:clamp(36px,6.4vw,64px);line-height:1.05;letter-spacing:-.025em;margin:12px 0 18px;font-weight:800;max-width:14ch}
-.lead{font-size:clamp(17px,2.1vw,20px);color:var(--ink2);max-width:36em;margin:0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
-.btn{display:inline-block;padding:12px 20px;border-radius:8px;background:var(--white);text-decoration:none;font-weight:600;font-size:16px;border:1px solid var(--line);color:var(--ink)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#1f1709}
-.btn:hover{border-color:var(--ink3)}
-.btn.gold:hover{background:var(--gold3);border-color:var(--gold3)}
-.heroimg{border-radius:4px;aspect-ratio:16/8;object-fit:cover;width:100%;background:var(--bg2)}
+/* Anfang */
+.hero{padding:64px 0 8px}
+.hero .lead{max-width:31em;font-size:1.3rem;line-height:1.5;margin:30px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.btn{display:inline-block;font:600 1.1rem/1.2 var(--text);color:var(--tinte);background:transparent;border:2px solid var(--tinte);border-radius:3px;padding:13px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--tinte);color:var(--kreide)}
+.btn.gold{background:var(--spike);border-color:var(--spike)}
+.btn.gold:hover{background:var(--tinte);border-color:var(--tinte);color:var(--spike)}
 
-/* Abschnitte */
-section{padding:72px 0 0}
-h2{font-size:clamp(26px,3.6vw,34px);letter-spacing:-.02em;margin:6px 0 28px;line-height:1.15}
-h3{font-size:19px;margin:0 0 6px}
-p{margin:0 0 14px}
-.muted{color:var(--ink2)}
+/* Abschnitte: links die Überschrift, rechts der Inhalt */
+.sec{padding-top:104px}
+.sec .w{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px 56px;align-items:start}
+.sec h2{position:sticky;top:20px}
+@media (max-width:820px){.sec{padding-top:80px}.sec .w{grid-template-columns:1fr}.sec h2{position:static}}
 
-/* Leistungen als Liste, nicht als Kacheln */
-.leist{border-top:1px solid var(--line)}
-.leist article{display:grid;grid-template-columns:200px 1fr 240px;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
-.leist .name{font-weight:700;font-size:19px}
-.leist .name small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink3);margin-top:4px;letter-spacing:.03em}
-.leist p{color:var(--ink2);margin:0 0 8px}
-.leist .tech{font-family:var(--mono);font-size:13px;color:var(--ink3);margin:0}
-.leist img{border-radius:3px;aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--bg2)}
-@media (max-width:820px){
-  .leist article{grid-template-columns:1fr;gap:10px}
-  .leist img{max-width:420px}
+.mach{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;padding:0 0 26px}
+.mach h3{font-family:var(--kopf);font-weight:700;font-size:2rem;line-height:1}
+.mach p{margin:0;max-width:34em}
+@media (max-width:560px){.mach{grid-template-columns:1fr}}
+
+/* Preisliste */
+.grp{margin:0 0 52px}
+.grp h3{margin:0 0 12px;font-size:1.15rem}
+.zeile{display:grid;grid-template-columns:minmax(170px,300px) minmax(0,1fr) auto;gap:6px 26px;align-items:center;padding:13px 0}
+.zeile .tape{font-size:1.6rem;justify-self:start}
+.zeile p{margin:0;color:var(--grau);font-size:1.02rem;line-height:1.4}
+.zeile .pr{font:700 2rem/1 var(--kopf);white-space:nowrap;text-align:right}
+.zeile:nth-of-type(3n+1) .tape{transform:rotate(-.7deg)}
+.zeile:nth-of-type(3n+2) .tape{transform:rotate(.5deg)}
+.zeile:nth-of-type(3n) .tape{transform:rotate(-.25deg)}
+.pnote{max-width:34em;color:var(--grau);font-size:1.02rem}
+@media (max-width:640px){
+  .zeile{grid-template-columns:1fr auto;padding:14px 0}
+  .zeile p{grid-column:1/-1;order:3}
 }
-
-/* Ablauf */
-.ablauf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-.ablauf li{padding:20px 20px 20px 0;border-right:1px solid var(--line);margin-right:20px}
-.ablauf li:last-child{border-right:0;margin-right:0}
-.ablauf b{display:block;font-family:var(--mono);color:var(--ink);font-size:13px;font-weight:500;margin-bottom:6px}
-.ablauf span{color:var(--ink2);font-size:16px}
-@media (max-width:820px){
-  .ablauf{grid-template-columns:1fr}
-  .ablauf li{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:16px 0}
-}
-
-/* Projekte */
-.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.proj figure{margin:0}
-.proj img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:3px;background:var(--bg2)}
-.proj figcaption{font-size:15px;margin-top:8px}
-.proj figcaption span{display:block;font-family:var(--mono);font-size:12px;color:var(--ink3)}
-.proj figure:first-child{grid-column:span 2;grid-row:span 2}
-.proj figure:first-child img{aspect-ratio:auto;height:calc(100% - 52px)}
-@media (max-width:820px){.proj{grid-template-columns:1fr 1fr}.proj figure:first-child{grid-row:auto}.proj figure:first-child img{aspect-ratio:16/9;height:auto}}
-@media (max-width:520px){.proj{grid-template-columns:1fr}.proj figure:first-child{grid-column:auto}}
-
-/* Über mich */
-.ich{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
-.ich img{border-radius:3px;aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--bg2)}
-@media (max-width:820px){.ich{grid-template-columns:1fr}.ich img{max-width:320px}}
 
 /* Fragen */
-.faq{border-top:1px solid var(--line);max-width:820px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:18px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:24px;font-weight:400;color:var(--ink3)}
-.faq details[open] summary::after{content:"\2212"}
-.faq details p{color:var(--ink2);margin:-4px 0 18px;max-width:40em}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
+.qa p{margin:6px 0 0;max-width:26em}
+@media (max-width:760px){.qa{grid-template-columns:1fr}}
+
+.ichtext p{max-width:34em}
 
 /* Kontakt */
-.brauche{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:4px 0 28px;max-width:36em}
-.brauche b{display:block;margin-bottom:6px}
-.brauche ul{margin:0;padding-left:20px;color:var(--ink2)}
-.kontakt{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kontakt a{display:block;padding:22px 22px 22px 0;text-decoration:none;border-right:1px solid var(--line);margin-right:22px}
-.kontakt a:last-child{border-right:0;margin-right:0}
-.kontakt small{display:block;font-family:var(--mono);font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
-.kontakt strong{font-size:19px;word-break:break-word}
-.kontakt a:hover strong{color:var(--gold)}
-.top{background:var(--white)}
-.heroimg,.leist img,.proj img,.ich img{border-radius:10px}
-@media (max-width:820px){.kontakt{grid-template-columns:1fr}.kontakt a{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:16px 0}.kontakt a:last-child{border-bottom:0}}
+.dunkel{margin-top:110px;background:var(--gaffa);color:var(--kreide);clip-path:polygon(0 26px,100% 0,100% 100%,0 100%);padding:96px 0 72px}
+.dunkel .w{display:block}
+.dunkel h2{position:static;margin-bottom:22px}
+.tel{display:inline-block;font:700 clamp(2.8rem,11vw,6rem)/1 var(--kopf);text-decoration:none;color:var(--kreide);margin:4px 0 22px}
+.tel:hover{color:var(--spike)}
+.dunkel p{max-width:34em}
+.dunkel a{color:var(--kreide)}
+.dunkel .btn{border-color:var(--kreide);color:var(--kreide)}
+.dunkel .btn:hover{background:var(--kreide);color:var(--tinte)}
+.dunkel .btn.gold{background:var(--spike);border-color:var(--spike);color:var(--tinte)}
+.dunkel .btn.gold:hover{background:var(--kreide);border-color:var(--kreide)}
+.dunkel :focus-visible{outline-color:var(--spike)}
 
 /* Fuß */
-footer{margin-top:90px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:14px;color:var(--ink3)}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:var(--ink2);text-decoration:none;margin-left:18px}
-footer a:first-child{margin-left:0}
-footer a:hover{color:var(--ink)}
+footer{padding:26px 0 40px;color:var(--grau);font-size:1rem}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{margin-left:20px}
+footer span a:first-child{margin-left:0}
 
-/* Textseiten (Impressum, Datenschutz) */
-.text{max-width:720px;padding-top:48px}
-.text h1{font-size:clamp(30px,5vw,42px);max-width:none}
-.text h2{font-size:21px;margin:36px 0 10px}
-.text h3{font-size:17px;margin:22px 0 6px}
-.text p,.text li{color:var(--ink2)}
-.text ul{padding-left:20px;margin:0 0 14px}
-.text address{font-style:normal;color:var(--ink)}
-.stand{font-family:var(--mono);font-size:13px;color:var(--ink3)}
+/* Unterseiten */
+.text{max-width:760px;padding-top:56px}
+.text h1{font-size:clamp(3rem,10vw,5rem);margin-bottom:28px}
+.text h2{font:600 1.3rem/1.3 var(--text);letter-spacing:0;margin:34px 0 8px}
+.text address{font-style:normal;margin:0 0 1em}
+.text ul{padding-left:1.2em}
+.stand{color:var(--grau);font-size:1rem}
+.zu{padding-top:72px;padding-bottom:80px}
+.zu .lock{font-size:2.4rem;transform:rotate(-1.5deg)}
+.zu h1{font-size:clamp(3rem,10vw,5.4rem);margin-top:26px}
+.zu .lead{margin-top:18px}
 
-/* Buchung */
-.zu{padding:90px 0 20px;max-width:620px}
-.zu .lock{font-family:var(--mono);font-size:13px;color:var(--ink2);border:1px solid var(--line);background:var(--white);display:inline-block;padding:3px 9px;border-radius:4px}
+/* Anfrage */
+.bu{max-width:760px;padding-top:56px}
+.bu h1{font-size:clamp(3.2rem,11vw,5.6rem)}
+.bu .lead{margin:22px 0 0;font-size:1.2rem;line-height:1.5;max-width:30em}
+.bform{margin-top:36px;display:flex;flex-direction:column;gap:20px}
+.bform label{display:block;font-weight:600;font-size:1rem}
+.bform small{font-weight:400;color:var(--grau)}
+.bform input,.bform select,.bform textarea{display:block;width:100%;margin-top:6px;font:400 1.1rem/1.3 var(--text);color:var(--tinte);background:#f6f6f3;border:2px solid var(--tinte);border-radius:3px;padding:12px 13px}
+.bform textarea{min-height:130px;resize:vertical}
+.bform input:focus,.bform select:focus,.bform textarea:focus{outline:3px solid var(--fokus);outline-offset:1px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:560px){.zwei{grid-template-columns:1fr}}
+.bfehler{margin:0;min-height:1.4em;color:#a3201a;font-weight:600}
+.bhint{margin:0;color:var(--grau);font-size:.98rem;max-width:36em}
+.bform .cta{margin:0}
 
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:480px){.menu{gap:4px 14px;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* Passwort-Sperre */
-html.gate body>*:not(.gatebox){display:none!important}
-.gatebox{min-height:100vh;display:grid;place-items:center;padding:24px}
-.gatebox form{width:100%;max-width:340px}
-.gatebox .logo{font-size:30px;display:block;margin-bottom:6px}
-.gatebox p{color:var(--ink2);font-size:16px;margin:0 0 22px}
-.gatebox input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
-.gatebox button{width:100%;margin-top:10px;cursor:pointer;font:inherit}
-.gatebox .err{color:#b3261e;font-size:15px;min-height:22px;margin-top:8px}
-
-/* Preise */
-.ph{margin:34px 0 14px;font-size:20px}
-.preis{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px}
-.pk{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px}
-.pk .pn{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.pk .pp{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:4px 0 10px}
-.pk p{color:var(--ink2);font-size:16px;margin:0}
-.pnote{font-size:15px;margin:14px 0 0;max-width:40em}
-.miete{width:100%;max-width:760px;border-collapse:collapse;border-top:1px solid var(--line)}
-.miete th{text-align:left;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:10px 0;border-bottom:1px solid var(--line)}
-.miete th:last-child,.miete td:last-child{text-align:right;white-space:nowrap;padding-left:16px}
-.miete td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:600}
-.miete td small{display:block;font-weight:400;font-size:14px;color:var(--ink3);margin-top:2px}
-@media (max-width:620px){.preis{grid-template-columns:1fr}}
-
-/* Buchung */
-.bu{padding-top:48px;max-width:640px}
-.bu h1{max-width:none}
-.bform{margin-top:26px;display:grid;gap:18px}
-.bform label{display:block;font-weight:600;font-size:16px}
-.bform label small{font-weight:400;color:var(--ink3);font-size:14px}
-.bform input,.bform select,.bform textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
-.bform textarea{min-height:110px;resize:vertical}
-.bform .zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:520px){.bform .zwei{grid-template-columns:1fr}}
-.bform .cta{margin:8px 0 0}
-.bform button.btn{cursor:pointer;font-family:inherit}
-.bhint{font-size:15px;color:var(--ink3);margin:0}
-.bfehler{color:#b3261e;font-size:15px;min-height:22px;margin:0}
