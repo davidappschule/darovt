@@ -5,28 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anfrage und Buchung · DaRo VT</title>
 <meta name="description" content="Licht und Ton für Ihre Feier bei DaRo VT anfragen: Angaben eintippen und per WhatsApp oder E-Mail abschicken.">
-<meta name="theme-color" content="#ecedea">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="gate.js?v=5"></script>
 </head>
 <body>
 
 <header class="top">
   <div class="w">
-    <a class="logo tape" href="./">DaRo VT</a>
-    <nav class="menu" aria-label="Hauptmenü">
+    <a class="logo" href="./"><b>DaRo VT</b><small>Veranstaltungstechnik</small></a>
+    <button class="menuknopf" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <a href="./#leistungen">Leistungen</a>
       <a href="./#preise">Preise</a>
       <a href="./#fragen">Fragen</a>
-      <a href="./#ich">Über mich</a>
       <a href="./#kontakt">Kontakt</a>
-      <a href="buchung.html" aria-current="page">Buchung</a>
+      <a href="buchung.html" aria-current="page">Anfrage</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main class="seite">
 <div class="w bu">
   <h1>Feier anfragen</h1>
   <p class="lead">Tippen Sie kurz ein, worum es geht. Danach schicken Sie die Anfrage per WhatsApp oder E-Mail ab. Sie bekommen von mir ein schriftliches Angebot mit Festpreis.</p>
@@ -66,8 +67,8 @@
       <textarea name="plan" placeholder="Zum Beispiel: Reden am Anfang, danach Musik zum Tanzen."></textarea>
     </label>
     <p class="bfehler" id="bfehler" role="alert"></p>
-    <div class="cta">
-      <button class="btn gold" type="button" id="bwa">Per WhatsApp senden</button>
+    <div class="knoepfe">
+      <button class="btn gelb" type="button" id="bwa">Per WhatsApp senden</button>
       <button class="btn" type="button" id="bmail">Per E-Mail senden</button>
     </div>
     <p class="bhint">Die Angaben bleiben auf Ihrem Gerät. Erst wenn Sie in WhatsApp oder in Ihrer E-Mail-App auf Senden tippen, erreicht mich die Nachricht. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -117,6 +118,10 @@
     window.location.href = "mailto:david.rottschaefer@gmail.com?subject=" + encodeURIComponent("Anfrage Feier am " + f.elements.datum.value.trim()) + "&body=" + encodeURIComponent(text());
   });
 })();
+</script>
+<script>
+(function(){var b=document.querySelector(".menuknopf"),m=document.getElementById("menu");if(!b)return;
+b.addEventListener("click",function(){var o=m.classList.toggle("offen");b.setAttribute("aria-expanded",o)});})();
 </script>
 </body>
 </html>

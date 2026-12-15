@@ -5,27 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz · DaRo VT</title>
 <meta name="description" content="Datenschutzerklärung von DaRo VT, David Rottschäfer, Alfter.">
-<meta name="theme-color" content="#ecedea">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
 <header class="top">
   <div class="w">
-    <a class="logo tape" href="./">DaRo VT</a>
-    <nav class="menu" aria-label="Hauptmenü">
+    <a class="logo" href="./"><b>DaRo VT</b><small>Veranstaltungstechnik</small></a>
+    <button class="menuknopf" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <a href="./#leistungen">Leistungen</a>
       <a href="./#preise">Preise</a>
       <a href="./#fragen">Fragen</a>
-      <a href="./#ich">Über mich</a>
       <a href="./#kontakt">Kontakt</a>
-      <a href="buchung.html">Buchung</a>
+      <a href="buchung.html">Anfrage</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main class="seite">
 <div class="w text">
   <h1>Datenschutzerklärung</h1>
   <p class="stand">Stand: Dezember 2026</p>
@@ -93,5 +94,9 @@
   </div>
 </footer>
 
+<script>
+(function(){var b=document.querySelector(".menuknopf"),m=document.getElementById("menu");if(!b)return;
+b.addEventListener("click",function(){var o=m.classList.toggle("offen");b.setAttribute("aria-expanded",o)});})();
+</script>
 </body>
 </html>
