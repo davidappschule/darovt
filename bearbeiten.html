@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf8f3">
+<title>Editor · DaRo VT</title>
+<link rel="icon" href="icon.png">
+<script src="gate.js?v=5"></script>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#24211c;background:#e9e3d8;font-size:15px;overscroll-behavior:none}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+button,select,input{font:inherit}
+button{cursor:pointer;border:1px solid #d9cfbd;background:#fff;color:#24211c;border-radius:8px;padding:0 12px;min-height:40px;white-space:nowrap}
+button:active{background:#f1ead9}
+button.gold{background:#c48a1e;border-color:#c48a1e;color:#1f1709;font-weight:700}
+button[disabled]{opacity:.4;cursor:default}
+#bar{display:flex;gap:6px;align-items:center;padding:8px;background:#fbf8f3;border-bottom:1px solid #e4dccf;overflow-x:auto;flex:none}
+#bar select{min-height:40px;border:1px solid #d9cfbd;border-radius:8px;background:#fff;padding:0 6px;max-width:112px}
+#bar button{padding:0 10px}
+#bar .sp{flex:1}
+#stage{flex:1;min-height:0;background:#cfc7b8;display:flex;justify-content:center;overflow:hidden}
+#ifr{border:0;background:#fff;width:100%;height:100%}
+#stage.phone #ifr{width:390px;max-width:100%;box-shadow:0 0 0 1px #b9af9b}
+#panel{flex:none;background:#fbf8f3;border-top:2px solid #c48a1e;max-height:40vh;max-height:40dvh;display:flex;flex-direction:column;touch-action:manipulation}
+#panel[hidden]{display:none}
+#panel.min .pb{display:none}
+#panel .ph{display:flex;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid #e4dccf}
+#panel .ph b{font-size:15px}
+#panel .pb{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.grp{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid #e4dccf}
+.grp[hidden]{display:none}
+.grp h4{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a7264;font-weight:600}
+.sl{display:grid;grid-template-columns:92px 1fr 52px;gap:8px;align-items:center}
+.sl span{font-size:14px;color:#575148}
+.sl output{font-size:13px;color:#575148;text-align:right}
+.sl input[type=range]{width:100%;min-height:32px}
+select.sm{min-height:40px;border:1px solid #d9cfbd;border-radius:8px;background:#fff;padding:0 8px}
+input[type=color]{width:44px;height:40px;padding:2px;border:1px solid #d9cfbd;border-radius:8px;background:#fff}
+.sw{width:40px;padding:0;border-radius:50%;min-height:36px;height:36px}
+#bDrag{touch-action:none}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#24211c;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:92vw;z-index:50;display:none;text-align:center}
+#toast.err{background:#b3261e}
+dialog{border:0;border-radius:14px;padding:0;max-width:520px;width:94vw;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .in{padding:18px;display:flex;flex-direction:column;gap:12px;max-height:88vh;overflow-y:auto}
+dialog h3{margin:0;font-size:19px}
+dialog ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.4}
+dialog input[type=text],dialog input[type=password]{width:100%;min-height:44px;border:1px solid #d9cfbd;border-radius:8px;padding:0 12px;font-size:15px}
+dialog a{color:#9a6a0e;font-weight:600}
+dialog .err{color:#b3261e;min-height:20px;font-size:14px}
+.hint{font-size:13px;color:#7a7264;margin:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <select id="pageSel" aria-label="Seite wählen">
+      <option value="index.html">Startseite</option>
+      <option value="buchung.html">Buchung</option>
+      <option value="impressum.html">Impressum</option>
+      <option value="datenschutz.html">Datenschutz</option>
+    </select>
+    <button id="undo" title="Rückgängig" disabled>↶</button>
+    <button id="redo" title="Wiederholen" disabled>↷</button>
+    <button id="view" title="Handy-Ansicht oder breite Ansicht">📱</button>
+    <span class="sp"></span>
+    <button id="gear" title="Zugangsschlüssel">⚙</button>
+    <button id="save" class="gold">Speichern</button>
+  </div>
+  <div id="stage"><iframe id="ifr" title="Seite"></iframe></div>
+
+  <div id="panel" hidden>
+    <div class="ph">
+      <b id="plabel">Auswahl</b>
+      <span style="flex:1"></span>
+      <button id="pUp">Größer wählen</button>
+      <button id="pMin" title="Einklappen">▾</button>
+      <button id="pClose">✕</button>
+    </div>
+    <div class="pb">
+      <div class="row">
+        <button id="bMoveUp">↑ Hoch</button>
+        <button id="bMoveDown">↓ Runter</button>
+        <button id="bDrag">✥ Ziehen</button>
+        <button id="bDup">Doppeln</button>
+        <button id="bDel">Löschen</button>
+      </div>
+
+      <div class="grp" id="gImg" hidden>
+        <h4>Foto</h4>
+        <div class="row">
+          <button id="bSwap" class="gold">Foto tauschen</button>
+          <button id="bAlt">Beschreibung</button>
+          <button id="bReset">Zurücksetzen</button>
+        </div>
+        <p class="hint">Zieh mit dem Finger auf dem markierten Foto, um den Ausschnitt zu verschieben. Hoch, Runter und Ziehen bewegen das ganze Bild samt Text.</p>
+        <div class="sl"><span>Zoom</span><input type="range" id="sZoom" min="100" max="400" step="1" value="100"><output id="oZoom"></output></div>
+        <div class="sl"><span>Drehen</span><input type="range" id="sRot" min="-20" max="20" step="0.1" value="0"><output id="oRot"></output></div>
+        <div class="sl"><span>Breite</span><input type="range" id="sWid" min="20" max="100" step="1" value="100"><output id="oWid"></output></div>
+        <div class="row">
+          <select id="selRatio" class="sm" aria-label="Rahmenform">
+            <option value="">Rahmenform</option>
+            <option value="orig">Original</option>
+            <option value="16 / 9">16:9 breit</option>
+            <option value="2 / 1">2:1 sehr breit</option>
+            <option value="3 / 2">3:2</option>
+            <option value="4 / 3">4:3</option>
+            <option value="1 / 1">1:1 quadratisch</option>
+            <option value="4 / 5">4:5 hoch</option>
+            <option value="3 / 4">3:4 hoch</option>
+          </select>
+          <button id="aL">Links</button><button id="aC">Mitte</button><button id="aR">Rechts</button>
+        </div>
+      </div>
+
+      <div class="grp" id="gText" hidden>
+        <h4>Text</h4>
+        <div class="row">
+          <button id="tMinus">A−</button><button id="tPlus">A+</button>
+          <button id="tB"><b>B</b></button><button id="tI"><i>I</i></button>
+          <button id="tL">⇤</button><button id="tC">≡</button><button id="tR">⇥</button>
+          <button id="tLink">Link</button>
+        </div>
+        <div class="row" style="align-items:center">
+          <input type="color" id="tColor" value="#24211c" aria-label="Textfarbe">
+          <button class="sw" data-c="#24211c" style="background:#24211c" aria-label="Dunkel"></button>
+          <button class="sw" data-c="#c48a1e" style="background:#c48a1e" aria-label="Gold"></button>
+          <button class="sw" data-c="#575148" style="background:#575148" aria-label="Grau"></button>
+          <button class="sw" data-c="#ffffff" style="background:#ffffff" aria-label="Weiß"></button>
+          <button id="tColReset">Farbe zurück</button>
+        </div>
+      </div>
+
+      <div class="grp" id="gSpace">
+        <h4>Abstand</h4>
+        <div class="sl"><span>Oben</span><input type="range" id="sMt" min="0" max="160" step="2" value="0"><output id="oMt"></output></div>
+        <div class="sl"><span>Unten</span><input type="range" id="sMb" min="0" max="160" step="2" value="0"><output id="oMb"></output></div>
+      </div>
+
+      <div class="grp">
+        <h4>Einfügen</h4>
+        <div class="row">
+          <button id="bAddP">+ Absatz darunter</button>
+          <button id="bAddImg">+ Foto darunter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden>
+<div id="toast"></div>
+
+<dialog id="setup">
+  <div class="in">
+    <h3>Einmalige Einrichtung</h3>
+    <p class="hint" style="font-size:14px">Damit der Editor Änderungen auf deine Seite hochladen darf, braucht er einen Schlüssel von GitHub. Der gilt nur für die Seite darovt.de und wird nur auf diesem Gerät gespeichert.</p>
+    <ol>
+      <li>Öffne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">diese GitHub Seite</a> und melde dich an.</li>
+      <li>Bei <b>Token name</b> schreib: DaRo Editor</li>
+      <li>Bei <b>Expiration</b> wähle die längste Dauer, die angeboten wird.</li>
+      <li>Bei <b>Repository access</b> wähle <b>Only select repositories</b> und dann <b>darovt</b>.</li>
+      <li>Klick bei <b>Permissions</b> auf <b>Add permissions</b> und wähle <b>Contents</b>. Stell es auf <b>Read and write</b>.</li>
+      <li>Ganz unten auf <b>Generate token</b> tippen und den Schlüssel kopieren. Er beginnt mit <b>github_pat_</b>.</li>
+      <li>Hier einfügen:</li>
+    </ol>
+    <input type="password" id="tokIn" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="err" id="tokErr" role="alert"></div>
+    <div class="row">
+      <button id="tokOk" class="gold">Prüfen und speichern</button>
+      <button id="tokDel" hidden>Schlüssel von diesem Gerät löschen</button>
+      <button id="tokCancel" hidden>Schließen</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+"use strict";
+var REPO = "davidappschule/darovt", BR = "main", API = "https://api.github.com/repos/" + REPO + "/contents/";
+var TOKEN_KEY = "darovt_editor_token";
+var $ = function (s) { return document.querySelector(s); };
+var ifr = $("#ifr"), doc = null, win = null;
+var token = "";
+try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+
+var cur = null;            // aktuelle Seite
+var pages = {};            // name -> {sha, orig, html, baseline}
+var sel = null;            // markiertes Element
+var hist = [], hi = -1;
+var pend = {};             // dataURL -> Dateiname (neue Fotos)
+var uploaded = {};         // Dateiname -> true
+var unsaved = false;
+var typeTimer = null;
+var busy = false;
+
+/* ---------- kleine Helfer ---------- */
+function toast(msg, err, ms) {
+  var t = $("#toast");
+  t.textContent = msg; t.className = err ? "err" : ""; t.style.display = "block";
+  clearTimeout(toast.t);
+  if (ms !== 0) toast.t = setTimeout(function () { t.style.display = "none"; }, ms || 3200);
+}
+function b64ToText(b) {
+  var s = atob(b.replace(/\s/g, "")), u = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return new TextDecoder().decode(u);
+}
+function textToB64(t) {
+  var u = new TextEncoder().encode(t), s = "";
+  for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function H() { return { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" }; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function num(v, d) { var n = parseFloat(v); return isNaN(n) ? d : n; }
+
+/* ---------- Zugangsschlüssel ---------- */
+function openSetup(manage) {
+  $("#tokErr").textContent = ""; $("#tokIn").value = "";
+  $("#tokDel").hidden = !manage || !token;
+  $("#tokCancel").hidden = !manage && !token ? true : false;
+  if (!$("#setup").open) $("#setup").showModal();
+}
+$("#tokCancel").addEventListener("click", function () { $("#setup").close(); });
+$("#tokDel").addEventListener("click", function () {
+  try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  token = ""; $("#setup").close(); toast("Schlüssel gelöscht.");
+});
+$("#tokOk").addEventListener("click", function () {
+  var t = $("#tokIn").value.trim();
+  if (!t) { $("#tokErr").textContent = "Bitte den Schlüssel einfügen."; return; }
+  $("#tokErr").textContent = "Prüfe …";
+  fetch("https://api.github.com/repos/" + REPO, { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json" }, cache: "no-store" })
+    .then(function (r) {
+      if (r.status === 401) throw new Error("GitHub sagt: Schlüssel ungültig. Bitte nochmal kopieren.");
+      if (r.status === 404) throw new Error("Der Schlüssel hat keinen Zugriff auf die Seite darovt. Bei Repository access muss darovt ausgewählt sein.");
+      if (!r.ok) throw new Error("GitHub antwortet mit Fehler " + r.status + ".");
+      return r.json();
+    })
+    .then(function (j) {
+      if (j.permissions && j.permissions.push === false) throw new Error("Der Schlüssel darf nur lesen. Bei Contents muss Read and write stehen.");
+      token = t;
+      try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {}
+      $("#setup").close();
+      toast("Schlüssel gespeichert.");
+      if (!cur) openPage($("#pageSel").value);
+    })
+    .catch(function (e) { $("#tokErr").textContent = e.message; });
+});
+$("#gear").addEventListener("click", function () { openSetup(true); });
+
+/* ---------- Seiten laden ---------- */
+function openPage(name) {
+  if (!token) { openSetup(false); return Promise.resolve(); }
+  if (cur) stash();
+  toast("Lade …", false, 0);
+  var p = pages[name], load;
+  if (p) load = Promise.resolve(p);
+  else {
+    load = fetch(API + name + "?ref=" + BR, { headers: H(), cache: "no-store" }).then(function (r) {
+      if (r.status === 401) throw new Error("Der Schlüssel wird nicht akzeptiert. Tippe auf das Zahnrad und gib einen neuen ein.");
+      if (!r.ok) throw new Error("Konnte " + name + " nicht laden (Fehler " + r.status + ").");
+      return r.json();
+    }).then(function (j) {
+      var q = { sha: j.sha, orig: b64ToText(j.content), html: null, baseline: null };
+      pages[name] = q; return q;
+    });
+  }
+  return load.then(function (q) {
+    cur = name;
+    return new Promise(function (res) {
+      ifr.onload = function () { res(); };
+      ifr.srcdoc = q.html || q.orig;
+    }).then(function () {
+      setup();
+      if (q.baseline === null) q.baseline = serialize();
+      hist = []; hi = -1; sel = null; push(); updatePanel();
+      $("#pageSel").value = name;
+      $("#toast").style.display = "none";
+    });
+  }).catch(function (e) {
+    toast(e.message, true, 6000);
+    if (!cur) openSetup(false);
+  });
+}
+$("#pageSel").addEventListener("change", function () { openPage(this.value); });
+function stash() { if (cur && doc && pages[cur]) pages[cur].html = serialize(); }
+
+/* ---------- Vorbereitung der Seite im Rahmen ---------- */
+var EDCSS =
+  ".ed-sel{outline:3px solid #c48a1e!important;outline-offset:2px}" +
+  "[contenteditable=true]{cursor:text;min-height:1em}" +
+  "[contenteditable=true]:hover:not(.ed-sel){outline:1px dashed rgba(196,138,30,.75);outline-offset:2px}" +
+  "[contenteditable=true]:focus{outline:3px solid #c48a1e;outline-offset:2px}" +
+  "img{cursor:pointer;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}" +
+  "img.ed-sel{touch-action:none;cursor:grab}" +
+  "*{-webkit-tap-highlight-color:transparent}";
+var TEXT_SEL = "h1,h2,h3,h4,h5,h6,p,li,figcaption,td,th,summary,dt,dd,blockquote,label,a,small,.kicker,.lead";
+var BLOCK_CHILD = "h1,h2,h3,h4,h5,h6,p,li,figcaption,td,th,summary,dt,dd,blockquote,ul,ol,table,div,section,figure,img,form,details,select,textarea,input,button";
+
+function setup() {
+  doc = ifr.contentDocument; win = ifr.contentWindow;
+  var st = doc.createElement("style"); st.setAttribute("data-ed", ""); st.textContent = EDCSS; doc.head.appendChild(st);
+  Array.prototype.forEach.call(doc.querySelectorAll("details"), function (d) {
+    if (!d.open) { d.setAttribute("data-ed-open", ""); d.open = true; }
+  });
+  prep();
+  doc.addEventListener("click", onClick, true);
+  doc.addEventListener("submit", function (e) { e.preventDefault(); }, true);
+  doc.addEventListener("keydown", onKey, true);
+  doc.addEventListener("paste", onPaste, true);
+  doc.addEventListener("input", onInput, true);
+  doc.addEventListener("dragstart", function (e) { e.preventDefault(); }, true);
+  doc.addEventListener("pointerdown", onPtrDown, true);
+  doc.addEventListener("pointermove", onPtrMove, true);
+  doc.addEventListener("pointerup", onPtrUp, true);
+  doc.addEventListener("pointercancel", onPtrUp, true);
+}
+function prep() {
+  Array.prototype.forEach.call(doc.querySelectorAll("[contenteditable]"), function (e) { e.removeAttribute("contenteditable"); });
+  Array.prototype.forEach.call(doc.body.querySelectorAll(TEXT_SEL), function (e) {
+    if (e.closest("select,textarea,script,style,[data-ed]")) return;
+    if (e.querySelector(BLOCK_CHILD)) return;
+    if (e.parentElement && e.parentElement.closest("[contenteditable=true]")) return;
+    e.setAttribute("contenteditable", "true");
+  });
+}
+
+/* ---------- Auswahl ---------- */
+function onClick(e) {
+  e.preventDefault();
+  if (dragging) return;
+  select(pick(e.target));
+}
+function pick(t) {
+  if (!t || t === doc.documentElement || t === doc.body) return null;
+  if (t.tagName === "IMG") return t;
+  var ed = t.closest("[contenteditable=true]");
+  if (ed) return ed;
+  return t.closest("figure,section,article,li,div,header,footer,details,form,table,ul,ol,nav,main,a") || t;
+}
+function select(el) {
+  if (sel && sel.classList) sel.classList.remove("ed-sel");
+  sel = el;
+  if (el) el.classList.add("ed-sel");
+  updatePanel();
+}
+function kind(el) {
+  if (!el) return "";
+  if (el.tagName === "IMG") return "img";
+  if (el.getAttribute && el.getAttribute("contenteditable") === "true") return "text";
+  return "block";
+}
+function targetOf(el) {
+  return el && el.tagName === "IMG" && el.parentElement && el.parentElement.classList.contains("ed-crop") ? el.parentElement : el;
+}
+var NAMES = { h1: "Überschrift", h2: "Überschrift", h3: "Überschrift", h4: "Überschrift", p: "Text", li: "Listenpunkt", a: "Link oder Knopf", figcaption: "Bildunterschrift", td: "Tabellenzelle", th: "Tabellenkopf", summary: "Frage", section: "Bereich", figure: "Bild mit Text", div: "Block", details: "Aufklappfeld", ul: "Liste", ol: "Liste", table: "Tabelle", form: "Formular", header: "Kopfbereich", footer: "Fußbereich", nav: "Menü" };
+function updatePanel() {
+  var pn = $("#panel");
+  if (!sel || !sel.isConnected) { pn.hidden = true; sel = null; return; }
+  pn.hidden = false;
+  var k = kind(sel);
+  $("#plabel").textContent = k === "img" ? "Foto" : (NAMES[sel.tagName.toLowerCase()] || "Element");
+  $("#gImg").hidden = k !== "img";
+  $("#gText").hidden = k !== "text";
+  var t = targetOf(sel), cs = win.getComputedStyle(t);
+  setSl("sMt", "oMt", clamp(num(cs.marginTop, 0), 0, 160), "px");
+  setSl("sMb", "oMb", clamp(num(cs.marginBottom, 0), 0, 160), "px");
+  if (k === "img") {
+    setSl("sZoom", "oZoom", Math.round((num(sel.dataset.zoom, 1)) * 100), "%");
+    setSl("sRot", "oRot", num(sel.dataset.rot, 0), "°");
+    setSl("sWid", "oWid", Math.round(num(t.style.width, 100)), "%");
+    $("#selRatio").value = "";
+  }
+  if (k === "text") {
+    var c = rgbToHex(cs.color); $("#tColor").value = c;
+  }
+}
+function setSl(id, out, v, unit) { $("#" + id).value = v; $("#" + out).textContent = (Math.round(v * 10) / 10) + unit; }
+function rgbToHex(c) {
+  var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c); if (!m) return "#24211c";
+  return "#" + [m[1], m[2], m[3]].map(function (x) { return ("0" + (+x).toString(16)).slice(-2); }).join("");
+}
+$("#pClose").addEventListener("click", function () { select(null); });
+$("#pMin").addEventListener("click", function () { var m = $("#panel").classList.toggle("min"); this.textContent = m ? "▴" : "▾"; });
+$("#pUp").addEventListener("click", function () {
+  if (!sel) return;
+  var p = targetOf(sel).parentElement;
+  if (p && p !== doc.body && p !== doc.documentElement) select(p); else toast("Weiter nach oben geht nicht.");
+});
+/* Knöpfe sollen den Fokus im Text nicht wegnehmen */
+document.addEventListener("pointerdown", function (e) {
+  var b = e.target.closest && e.target.closest("button");
+  if (b && b.id !== "bDrag" && $("#panel").contains(b)) e.preventDefault();
+}, true);
+
+/* ---------- Verlauf (Rückgängig / Wiederholen) ---------- */
+function snapshotHTML() {
+  var had = sel && sel.classList && sel.classList.contains("ed-sel");
+  if (had) sel.classList.remove("ed-sel");
+  var h = doc.body.innerHTML;
+  if (had) sel.classList.add("ed-sel");
+  return h;
+}
+function push() {
+  if (!doc) return;
+  var h = snapshotHTML();
+  if (hi >= 0 && hist[hi] === h) return;
+  hist = hist.slice(0, hi + 1); hist.push(h);
+  if (hist.length > 40) hist.shift();
+  hi = hist.length - 1;
+  if (hi > 0) unsaved = true;
+  refreshBar();
+}
+function restore(i) {
+  hi = i; doc.body.innerHTML = hist[i]; sel = null; prep(); updatePanel(); refreshBar(); unsaved = true;
+}
+function undo() { clearTimeout(typeTimer); push(); if (hi > 0) restore(hi - 1); }
+function redo() { if (hi < hist.length - 1) restore(hi + 1); }
+function refreshBar() {
+  $("#undo").disabled = hi <= 0;
+  $("#redo").disabled = hi >= hist.length - 1;
+  $("#save").textContent = unsaved ? "Speichern ●" : "Speichern";
+}
+$("#undo").addEventListener("click", undo);
+$("#redo").addEventListener("click", redo);
+window.addEventListener("beforeunload", function (e) { if (unsaved) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- Tippen ---------- */
+function onKey(e) {
+  var t = e.target;
+  if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+    var k = e.key.toLowerCase();
+    if (k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+    if (k === "y") { e.preventDefault(); redo(); return; }
+  }
+  if (e.key === "Enter" && t && t.isContentEditable) { e.preventDefault(); doc.execCommand("insertLineBreak"); }
+}
+function onPaste(e) {
+  if (!e.target.isContentEditable) return;
+  e.preventDefault();
+  var tx = (e.clipboardData || window.clipboardData).getData("text/plain");
+  doc.execCommand("insertText", false, tx);
+}
+function onInput() { clearTimeout(typeTimer); typeTimer = setTimeout(push, 700); }
+
+/* ---------- Verschieben, Doppeln, Löschen ---------- */
+function elSibling(el, dir) {
+  var s = dir < 0 ? el.previousElementSibling : el.nextElementSibling;
+  while (s && s.hasAttribute("data-ed")) s = dir < 0 ? s.previousElementSibling : s.nextElementSibling;
+  return s;
+}
+function moveTarget(el) {
+  var t = targetOf(el);
+  if (el && el.tagName === "IMG") {
+    var p = t.parentElement;
+    if (p && p !== doc.body && p.parentElement) {
+      var same = Array.prototype.filter.call(p.parentElement.children, function (c) { return c.tagName === p.tagName; }).length > 1;
+      if (same) return p;
+    }
+  }
+  return t;
+}
+function needSel() { if (!sel) { toast("Tippe erst etwas auf der Seite an."); return null; } return targetOf(sel); }
+$("#bMoveUp").addEventListener("click", function () {
+  var t = needSel(); if (!t) return; t = moveTarget(sel);
+  var p = elSibling(t, -1); if (!p) { toast("Ganz oben."); return; }
+  t.parentNode.insertBefore(t, p); t.scrollIntoView({ block: "center", behavior: "smooth" }); push();
+});
+$("#bMoveDown").addEventListener("click", function () {
+  var t = needSel(); if (!t) return; t = moveTarget(sel);
+  var n = elSibling(t, 1); if (!n) { toast("Ganz unten."); return; }
+  t.parentNode.insertBefore(n, t); t.scrollIntoView({ block: "center", behavior: "smooth" }); push();
+});
+$("#bDup").addEventListener("click", function () {
+  var t = needSel(); if (!t) return;
+  if (sel.classList) sel.classList.remove("ed-sel");
+  var c = t.cloneNode(true);
+  Array.prototype.forEach.call(c.querySelectorAll(".ed-sel"), function (x) { x.classList.remove("ed-sel"); });
+  t.parentNode.insertBefore(c, t.nextSibling);
+  prep();
+  var ns = c.tagName === "IMG" ? c : (c.classList.contains("ed-crop") ? c.querySelector("img") : c);
+  select(ns); push();
+});
+$("#bDel").addEventListener("click", function () {
+  var t = needSel(); if (!t) return;
+  t.remove(); select(null); push(); toast("Gelöscht. Mit ↶ holst du es zurück.");
+});
+
+/* Ziehen mit dem Griff */
+var dragging = null, ind = null, dragTimer = null, lastPt = null;
+function dropTarget(x, y) {
+  var r = ifr.getBoundingClientRect(), ix = x - r.left, iy = y - r.top;
+  if (ix < 0 || iy < 0 || ix > r.width || iy > r.height) return null;
+  var t = dragging.t, el = doc.elementFromPoint(ix, iy);
+  while (el && el !== doc.body && el !== doc.documentElement) {
+    if (el === t || t.contains(el)) return null;
+    if (!el.hasAttribute("data-ed-ind") && el.parentElement &&
+        (el.parentElement === t.parentElement || el.tagName === t.tagName) && !el.contains(t)) {
+      var b = el.getBoundingClientRect(), tb = t.getBoundingClientRect();
+      var sameRow = Math.min(b.bottom, tb.bottom) - Math.max(b.top, tb.top) > Math.min(b.height, tb.height) * 0.5;
+      var before = sameRow ? ix < b.left + b.width / 2 : iy < b.top + b.height / 2;
+      return { el: el, before: before, row: sameRow };
+    }
+    el = el.parentElement;
+  }
+  return null;
+}
+function showInd(dt) {
+  if (!ind) return;
+  if (!dt) { ind.style.display = "none"; return; }
+  var b = dt.el.getBoundingClientRect(), sx = win.pageXOffset, sy = win.pageYOffset;
+  ind.style.display = "block";
+  if (dt.row) { ind.style.width = "5px"; ind.style.height = b.height + "px"; ind.style.top = (b.top + sy) + "px"; ind.style.left = ((dt.before ? b.left : b.right) + sx - 2) + "px"; }
+  else { ind.style.height = "5px"; ind.style.width = b.width + "px"; ind.style.left = (b.left + sx) + "px"; ind.style.top = ((dt.before ? b.top : b.bottom) + sy - 2) + "px"; }
+}
+$("#bDrag").addEventListener("pointerdown", function (e) {
+  var t = needSel(); if (!t) return; t = moveTarget(sel);
+  e.preventDefault();
+  dragging = { t: t, dt: null };
+  this.setPointerCapture(e.pointerId);
+  ind = doc.createElement("div"); ind.setAttribute("data-ed-ind", "");
+  ind.style.cssText = "position:absolute;background:#c48a1e;z-index:99999;pointer-events:none;border-radius:3px;display:none";
+  doc.body.appendChild(ind);
+  t.style.opacity = ".45";
+  lastPt = { x: e.clientX, y: e.clientY };
+  dragTimer = setInterval(function () {
+    if (!lastPt) return;
+    var r = ifr.getBoundingClientRect(), iy = lastPt.y - r.top;
+    if (iy < 56) win.scrollBy(0, -14); else if (iy > r.height - 56) win.scrollBy(0, 14);
+    if (dragging) { dragging.dt = dropTarget(lastPt.x, lastPt.y); showInd(dragging.dt); }
+  }, 30);
+  toast("Zieh den Griff auf die neue Stelle in der Seite und lass los.", false, 4000);
+});
+$("#bDrag").addEventListener("pointermove", function (e) { if (dragging) lastPt = { x: e.clientX, y: e.clientY }; });
+function endDrag(drop) {
+  if (!dragging) return;
+  var d = dragging; dragging = null;
+  clearInterval(dragTimer); lastPt = null;
+  d.t.style.opacity = ""; if (!d.t.getAttribute("style")) d.t.removeAttribute("style");
+  if (ind) { ind.remove(); ind = null; }
+  if (drop && d.dt) {
+    d.dt.el.parentNode.insertBefore(d.t, d.dt.before ? d.dt.el : d.dt.el.nextSibling);
+    push(); d.t.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+}
+$("#bDrag").addEventListener("pointerup", function () { setTimeout(function () { endDrag(true); }, 0); });
+$("#bDrag").addEventListener("pointercancel", function () { endDrag(false); });
+
+/* ---------- Text formatieren ---------- */
+function textSel() { return sel && kind(sel) === "text" ? sel : null; }
+function hasSelection() { var s = win.getSelection(); return s && s.rangeCount && !s.isCollapsed && sel && sel.contains(s.anchorNode); }
+function sizeStep(f) {
+  var t = textSel(); if (!t) return;
+  var cs = win.getComputedStyle(t), px = parseFloat(cs.fontSize);
+  var parent = t.parentElement ? parseFloat(win.getComputedStyle(t.parentElement).fontSize) : 16;
+  t.style.fontSize = ((px * f) / parent).toFixed(3) + "em"; push();
+}
+$("#tPlus").addEventListener("click", function () { sizeStep(1.1); });
+$("#tMinus").addEventListener("click", function () { sizeStep(1 / 1.1); });
+function toggleFmt(cmd, prop, on, off) {
+  var t = textSel(); if (!t) return;
+  if (hasSelection()) { doc.execCommand(cmd); }
+  else { var cs = win.getComputedStyle(t); var isOn = prop === "fontWeight" ? parseInt(cs.fontWeight, 10) >= 600 : cs.fontStyle === "italic"; t.style[prop] = isOn ? off : on; }
+  push();
+}
+$("#tB").addEventListener("click", function () { toggleFmt("bold", "fontWeight", "700", "400"); });
+$("#tI").addEventListener("click", function () { toggleFmt("italic", "fontStyle", "italic", "normal"); });
+function align(v, el) { var t = el || targetOf(sel); if (t) { t.style.textAlign = v; push(); } }
+$("#tL").addEventListener("click", function () { align("left", textSel()); });
+$("#tC").addEventListener("click", function () { align("center", textSel()); });
+$("#tR").addEventListener("click", function () { align("right", textSel()); });
+$("#tColor").addEventListener("input", function () { var t = textSel(); if (t) t.style.color = this.value; });
+$("#tColor").addEventListener("change", function () { push(); });
+Array.prototype.forEach.call(document.querySelectorAll(".sw"), function (b) {
+  b.addEventListener("click", function () { var t = textSel(); if (t) { t.style.color = b.getAttribute("data-c"); $("#tColor").value = b.getAttribute("data-c"); push(); } });
+});
+$("#tColReset").addEventListener("click", function () { var t = textSel(); if (t) { t.style.color = ""; if (!t.getAttribute("style")) t.removeAttribute("style"); push(); updatePanel(); } });
+$("#tLink").addEventListener("click", function () {
+  var t = textSel(); if (!t) return;
+  var a = t.tagName === "A" ? t : t.closest("a");
+  if (a) {
+    var u = window.prompt("Wohin soll der Link zeigen? (leer lassen = Link entfernen)", a.getAttribute("href") || "");
+    if (u === null) return;
+    if (u.trim() === "") { if (a === t) { a.removeAttribute("href"); } else { doc.execCommand("unlink"); } }
+    else a.setAttribute("href", u.trim());
+    push(); return;
+  }
+  if (!hasSelection()) { toast("Markiere erst das Wort, das ein Link werden soll."); return; }
+  var u2 = window.prompt("Link-Adresse (zum Beispiel https://… oder tel:+49…)", "https://");
+  if (u2 && u2.trim()) { doc.execCommand("createLink", false, u2.trim()); push(); }
+});
+
+/* ---------- Abstand ---------- */
+function slider(id, out, unit, apply, scale) {
+  var el = $("#" + id);
+  el.addEventListener("input", function () {
+    var v = parseFloat(this.value); $("#" + out).textContent = (Math.round(v * 10) / 10) + unit; apply(v);
+  });
+  el.addEventListener("change", function () { push(); });
+}
+slider("sMt", "oMt", "px", function (v) { var t = targetOf(sel); if (t) t.style.marginTop = v + "px"; });
+slider("sMb", "oMb", "px", function (v) { var t = targetOf(sel); if (t) t.style.marginBottom = v + "px"; });
+
+/* ---------- Fotos ---------- */
+function imgSel() { return sel && sel.tagName === "IMG" ? sel : null; }
+function ensureFrame(img) {
+  var p = img.parentElement;
+  if (p && p.classList.contains("ed-crop")) return p;
+  var cs = win.getComputedStyle(img), w = img.offsetWidth || 400, h = img.offsetHeight || 300;
+  var f = doc.createElement("div");
+  f.className = "ed-crop";
+  f.style.cssText = "display:block;overflow:hidden;position:relative;width:100%;border-radius:" + cs.borderTopLeftRadius + ";aspect-ratio:" + w + " / " + h;
+  if (cs.maxWidth !== "none") f.style.maxWidth = cs.maxWidth;
+  ["width", "marginLeft", "marginRight", "marginTop", "marginBottom"].forEach(function (k) {
+    if (img.style[k]) { f.style[k] = img.style[k]; img.style[k] = ""; }
+  });
+  img.parentNode.insertBefore(f, img); f.appendChild(img);
+  img.style.display = "block"; img.style.width = "100%"; img.style.height = "100%"; img.style.maxWidth = "none";
+  img.style.aspectRatio = "auto"; img.style.borderRadius = "0"; img.style.objectFit = "cover";
+  return f;
+}
+function applyImg(img) {
+  var z = num(img.dataset.zoom, 1), r = num(img.dataset.rot, 0), tx = num(img.dataset.tx, 0), ty = num(img.dataset.ty, 0);
+  var px = num(img.dataset.px, 50), py = num(img.dataset.py, 50);
+  var lim = (z - 1) * 50; tx = clamp(tx, -lim, lim); ty = clamp(ty, -lim, lim);
+  img.dataset.tx = tx; img.dataset.ty = ty;
+  img.style.objectFit = "cover"; img.style.objectPosition = px + "% " + py + "%";
+  var s = z;
+  if (r) {
+    var fw = img.offsetWidth || 1, fh = img.offsetHeight || 1, rad = Math.abs(r) * Math.PI / 180, k = Math.max(fw / fh, fh / fw);
+    s = z * (Math.cos(rad) + Math.sin(rad) * k);
+  }
+  if (z === 1 && !r && !tx && !ty) { img.style.transform = ""; img.style.transformOrigin = ""; }
+  else { img.style.transform = "translate(" + tx.toFixed(3) + "%, " + ty.toFixed(3) + "%) rotate(" + r + "deg) scale(" + s.toFixed(4) + ")"; img.style.transformOrigin = "50% 50%"; }
+}
+slider("sZoom", "oZoom", "%", function (v) {
+  var i = imgSel(); if (!i) return;
+  ensureFrame(i); i.dataset.zoom = (v / 100).toFixed(2); applyImg(i);
+});
+slider("sRot", "oRot", "°", function (v) {
+  var i = imgSel(); if (!i) return;
+  ensureFrame(i); i.dataset.rot = v; applyImg(i);
+});
+slider("sWid", "oWid", "%", function (v) {
+  var i = imgSel(); if (!i) return;
+  targetOf(i).style.width = v + "%";
+});
+$("#selRatio").addEventListener("change", function () {
+  var i = imgSel(); if (!i || !this.value) return;
+  var v = this.value === "orig" ? (i.naturalWidth + " / " + i.naturalHeight) : this.value;
+  var f = ensureFrame(i); f.style.aspectRatio = v; applyImg(i); push(); this.value = "";
+});
+function setAlign(l, r) { var i = imgSel(); if (!i) return; var t = targetOf(i); t.style.display = "block"; t.style.marginLeft = l; t.style.marginRight = r; push(); }
+$("#aL").addEventListener("click", function () { setAlign("0", "auto"); });
+$("#aC").addEventListener("click", function () { setAlign("auto", "auto"); });
+$("#aR").addEventListener("click", function () { setAlign("auto", "0"); });
+$("#bReset").addEventListener("click", function () {
+  var i = imgSel(); if (!i) return;
+  ["zoom", "rot", "tx", "ty", "px", "py"].forEach(function (k) { delete i.dataset[k]; });
+  i.style.transform = ""; i.style.transformOrigin = ""; i.style.objectPosition = "";
+  push(); updatePanel();
+});
+$("#bAlt").addEventListener("click", function () {
+  var i = imgSel(); if (!i) return;
+  var a = window.prompt("Beschreibung des Fotos (für Blinde und Google, wird nicht angezeigt)", i.getAttribute("alt") || "");
+  if (a !== null) { i.setAttribute("alt", a); push(); }
+});
+
+/* Ausschnitt per Finger oder Maus verschieben */
+var pan = null;
+function onPtrDown(e) {
+  var i = e.target;
+  if (!i || i.tagName !== "IMG" || i !== sel) return;
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  e.preventDefault();
+  try { i.setPointerCapture(e.pointerId); } catch (x) {}
+  pan = { x: e.clientX, y: e.clientY, img: i, moved: false,
+    tx: num(i.dataset.tx, 0), ty: num(i.dataset.ty, 0), px: num(i.dataset.px, 50), py: num(i.dataset.py, 50) };
+}
+function onPtrMove(e) {
+  if (!pan) return;
+  var i = pan.img, dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+  if (!pan.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+  pan.moved = true; e.preventDefault();
+  var fw = i.offsetWidth || 1, fh = i.offsetHeight || 1, z = num(i.dataset.zoom, 1);
+  if (z > 1.001) {
+    i.dataset.tx = pan.tx + dx / fw * 100; i.dataset.ty = pan.ty + dy / fh * 100;
+  } else {
+    var ia = (i.naturalWidth || 1) / (i.naturalHeight || 1), fa = fw / fh;
+    if (ia > fa) { var ox = fh * ia - fw; if (ox > 1) i.dataset.px = clamp(pan.px - dx / ox * 100, 0, 100); }
+    else { var oy = fw / ia - fh; if (oy > 1) i.dataset.py = clamp(pan.py - dy / oy * 100, 0, 100); }
+  }
+  applyImg(i);
+}
+function onPtrUp() { if (pan) { var m = pan.moved; pan = null; if (m) push(); } }
+
+/* Foto auswählen, verkleinern und einsetzen */
+var fileMode = null;
+function pickFile(mode) { fileMode = mode; $("#file").value = ""; $("#file").click(); }
+$("#bSwap").addEventListener("click", function () { if (imgSel()) pickFile("swap"); });
+$("#bAddImg").addEventListener("click", function () { if (!sel) { toast("Tippe erst auf die Stelle, nach der das Foto kommen soll."); return; } pickFile("add"); });
+function loadPhoto(file) {
+  return (window.createImageBitmap ? createImageBitmap(file, { imageOrientation: "from-image" }) : Promise.reject())
+    .catch(function () {
+      return new Promise(function (res, rej) {
+        var u = URL.createObjectURL(file), im = new Image();
+        im.onload = function () { res(im); }; im.onerror = rej; im.src = u;
+      });
+    })
+    .then(function (bm) {
+      var w = bm.width, h = bm.height, m = 1800, f = Math.min(1, m / Math.max(w, h));
+      var c = document.createElement("canvas"); c.width = Math.round(w * f); c.height = Math.round(h * f);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bm, 0, 0, c.width, c.height);
+      return { url: c.toDataURL("image/jpeg", 0.86), w: c.width, h: c.height };
+    });
+}
+function newName() { return "foto-" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36) + ".jpg"; }
+$("#file").addEventListener("change", function () {
+  var f = this.files && this.files[0]; if (!f) return;
+  toast("Foto wird vorbereitet …", false, 0);
+  loadPhoto(f).then(function (p) {
+    pend[p.url] = newName();
+    if (fileMode === "swap") {
+      var i = imgSel(); if (!i) return;
+      i.src = p.url; i.removeAttribute("srcset"); i.setAttribute("width", p.w); i.setAttribute("height", p.h);
+      ["zoom", "rot", "tx", "ty", "px", "py"].forEach(function (k) { delete i.dataset[k]; });
+      i.style.transform = ""; i.style.transformOrigin = ""; i.style.objectPosition = "";
+      i.removeAttribute("loading");
+      updatePanel();
+    } else {
+      var base = insertBase();
+      var im = doc.createElement("img");
+      im.src = p.url; im.alt = "Foto"; im.setAttribute("width", p.w); im.setAttribute("height", p.h);
+      im.style.cssText = "display:block;width:100%;border-radius:10px;aspect-ratio:4 / 3;object-fit:cover";
+      base.parentNode.insertBefore(im, base.nextSibling);
+      select(im); im.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    push(); $("#toast").style.display = "none";
+  }).catch(function () { toast("Das Foto konnte nicht gelesen werden.", true); });
+});
+
+/* ---------- Einfügen ---------- */
+function insertBase() {
+  var b = targetOf(sel);
+  if (b.tagName === "TD" || b.tagName === "TH") b = b.closest("table") || b;
+  else if (b.tagName === "LI") b = b.closest("ul,ol") || b;
+  else if (b.tagName === "FIGCAPTION") b = b.closest("figure") || b;
+  return b;
+}
+$("#bAddP").addEventListener("click", function () {
+  if (!sel) { toast("Tippe erst auf die Stelle, nach der der Text kommen soll."); return; }
+  var isLi = targetOf(sel).tagName === "LI", base = isLi ? targetOf(sel) : insertBase();
+  var n = doc.createElement(isLi ? "li" : "p"); n.textContent = "Neuer Text";
+  base.parentNode.insertBefore(n, base.nextSibling);
+  prep(); select(n); n.scrollIntoView({ block: "center", behavior: "smooth" });
+  n.focus(); var r = doc.createRange(); r.selectNodeContents(n); var s = win.getSelection(); s.removeAllRanges(); s.addRange(r);
+  push();
+});
+
+/* ---------- Ansicht ---------- */
+$("#view").addEventListener("click", function () {
+  var ph = $("#stage").classList.toggle("phone");
+  this.textContent = ph ? "🖥" : "📱";
+  setTimeout(function () { if (sel) updatePanel(); }, 100);
+});
+
+/* ---------- Speichern ---------- */
+function serialize() {
+  var d = doc.documentElement.cloneNode(true);
+  Array.prototype.forEach.call(d.querySelectorAll("[data-ed],[data-ed-ind]"), function (n) { n.remove(); });
+  Array.prototype.forEach.call(d.querySelectorAll("[contenteditable]"), function (n) { n.removeAttribute("contenteditable"); });
+  Array.prototype.forEach.call(d.querySelectorAll(".ed-sel"), function (n) { n.classList.remove("ed-sel"); });
+  Array.prototype.forEach.call(d.querySelectorAll("details[data-ed-open]"), function (n) { n.removeAttribute("open"); n.removeAttribute("data-ed-open"); });
+  Array.prototype.forEach.call(d.querySelectorAll("[class='']"), function (n) { n.removeAttribute("class"); });
+  Array.prototype.forEach.call(d.querySelectorAll("[style='']"), function (n) { n.removeAttribute("style"); });
+  d.classList.remove("gate"); if (!d.getAttribute("class")) d.removeAttribute("class");
+  return ("<!DOCTYPE html>\n" + d.outerHTML + "\n").replace(/^(<!DOCTYPE html>\n<html[^>]*>)<head>/, "$1\n<head>").replace(/\s*<\/body><\/html>\n$/, "\n</body>\n</html>\n");
+}
+function putFile(path, b64, sha, msg) {
+  var body = { message: msg, content: b64, branch: BR }; if (sha) body.sha = sha;
+  return fetch(API + path, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, H()), body: JSON.stringify(body), cache: "no-store" })
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.message || ("Fehler " + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+}
+var IMG_RE = /data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/=]+/g;
+function save() {
+  if (busy) return;
+  if (!token) { openSetup(false); return; }
+  if (!doc) return;
+  clearTimeout(typeTimer); push(); stash();
+  var changed = Object.keys(pages).filter(function (n) { var p = pages[n]; return p.html && p.html !== p.baseline; });
+  if (!changed.length) { toast("Es gibt nichts Neues zu speichern."); unsaved = false; refreshBar(); return; }
+  busy = true; $("#save").disabled = true;
+  var urls = {};
+  changed.forEach(function (n) { (pages[n].html.match(IMG_RE) || []).forEach(function (u) { urls[u] = true; }); });
+  var list = Object.keys(urls).filter(function (u) { return !uploaded[pend[u]]; });
+  var step = 0, total = list.length + changed.length;
+  function prog(t) { toast(t + " (" + (++step) + " von " + total + ")", false, 0); }
+  var chain = Promise.resolve();
+  list.forEach(function (u) {
+    chain = chain.then(function () {
+      if (!pend[u]) pend[u] = newName();
+      prog("Foto wird hochgeladen");
+      return putFile(pend[u], u.split(",")[1], null, "Foto hochgeladen (Editor): " + pend[u]).then(function () { uploaded[pend[u]] = true; });
+    });
+  });
+  changed.forEach(function (n) {
+    chain = chain.then(function () {
+      var p = pages[n]; prog(n + " wird gespeichert");
+      var html = p.html.replace(IMG_RE, function (u) { return pend[u] || u; });
+      return putFile(n, textToB64(html), p.sha, "Webseite bearbeitet (Editor): " + n).then(function (j) {
+        p.sha = j.content.sha; p.html = html; p.baseline = html;
+      });
+    });
+  });
+  chain.then(function () {
+    /* offene Seite: Foto-Daten durch Dateinamen ersetzen */
+    Array.prototype.forEach.call(doc.querySelectorAll("img"), function (im) {
+      var s = im.getAttribute("src"); if (s && pend[s]) im.setAttribute("src", pend[s]);
+    });
+    if (pages[cur]) { pages[cur].html = serialize(); pages[cur].baseline = pages[cur].html; }
+    hist = []; hi = -1; push(); unsaved = false; refreshBar();
+    toast("Gespeichert. In 1 bis 2 Minuten ist es auf darovt.de zu sehen.", false, 7000);
+  }).catch(function (e) {
+    var m = e.status === 409 || e.status === 422
+      ? "Die Seite wurde zwischendurch woanders geändert. Lade den Editor neu und mach die Änderung nochmal."
+      : (e.status === 401 || e.status === 403 || e.status === 404 ? "GitHub erlaubt das Speichern nicht. Prüfe den Schlüssel über das Zahnrad (Contents: Read and write)." : "Speichern hat nicht geklappt: " + e.message);
+    toast(m, true, 9000);
+  }).then(function () { busy = false; $("#save").disabled = false; });
+}
+$("#save").addEventListener("click", save);
+
+/* ---------- Start ---------- */
+refreshBar();
+if (!token) openSetup(false); else openPage("index.html");
+window.__ed = { serialize: serialize, pages: pages, pend: pend };
+})();
+</script>
+</body>
+</html>
