@@ -116,21 +116,26 @@
     fe.textContent = "";
     return true;
   }
+  // Adresse der Google-Apps-Script-Web-App (Anfrage-Mailer). Leer = Knopf ausgeblendet.
+  var MAILER = "";
   var bd = document.getElementById("bdirekt"), ok = document.getElementById("bok");
+  if (!MAILER) bd.hidden = true;
   bd.addEventListener("click", function () {
     if (!pruefen()) return;
     if (!(f.elements.kontakt.value || "").trim()) { fehler("Bitte Telefon oder E-Mail eintragen, damit ich antworten kann."); return; }
     bd.disabled = true; bd.textContent = "Wird gesendet …";
-    var k = f.elements.kontakt.value.trim(), body = { _subject: "Anfrage Feier am " + f.elements.datum.value.trim() + " (darovt.de)", _template: "box", _captcha: "false", Anfrage: text() };
-    if (/@/.test(k)) body._replyto = k;
-    fetch("https://formsubmit.co/ajax/david.rottschaefer@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
+    var body = { betreff: "Anfrage Feier am " + f.elements.datum.value.trim() + " (darovt.de)", kontakt: f.elements.kontakt.value.trim(), anfrage: text() };
+    fetch(MAILER, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), signal: ctl.signal })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (String(d.success) !== "true") throw new Error(d.message || "");
+        clearTimeout(t);
+        if (!d.ok) throw new Error();
         f.reset(); ok.hidden = false; ok.textContent = "Danke, Ihre Anfrage ist angekommen. Ich melde mich bald bei Ihnen.";
         bd.textContent = "Gesendet";
       })
       .catch(function () {
+        clearTimeout(t);
         bd.disabled = false; bd.textContent = "Anfrage senden";
         fehler("Das Senden hat nicht geklappt. Bitte per WhatsApp schicken oder anrufen: 0151 56023181.");
       });
