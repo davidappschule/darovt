@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buchung · DaRo VT</title>
-<meta name="description" content="Online-Buchung bei DaRo VT, Veranstaltungstechnik aus Alfter. Kommt bald.">
+<title>Anfrage und Buchung · DaRo VT</title>
+<meta name="description" content="Licht und Ton für Ihre Feier bei DaRo VT anfragen: Angaben eintippen und per WhatsApp oder E-Mail abschicken.">
 <meta name="theme-color" content="#fbf8f3">
 <link rel="icon" href="icon.png">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="gate.js?v=5"></script>
 </head>
 <body>
@@ -18,24 +18,65 @@
     <a class="logo" href="./">Da<span>Ro</span> VT</a>
     <nav class="menu" aria-label="Hauptmenü">
       <a href="./#leistungen">Leistungen</a>
+      <a href="./#preise">Preise</a>
       <a href="./#projekte">Projekte</a>
       <a href="./#ich">Über mich</a>
       <a href="./#fragen">Fragen</a>
       <a href="./#kontakt">Kontakt</a>
-      <a class="soon" href="buchung.html" aria-current="page">Buchung<small>bald</small></a>
+      <a href="buchung.html" aria-current="page">Buchung</a>
     </nav>
   </div>
 </header>
 
 <main>
-<div class="w zu">
-  <span class="lock">Noch geschlossen</span>
-  <h1 style="margin-top:18px">Online-Buchung kommt bald.</h1>
-  <p class="lead">Bis dahin bitte per WhatsApp oder Telefon anfragen.</p>
-  <div class="cta">
-    <a class="btn gold" href="https://wa.me/4915156023181?text=Hallo%20David%2C%20ich%20habe%20eine%20Anfrage%20f%C3%BCr%20eine%20Feier%3A%20" rel="noopener">Per WhatsApp anfragen</a>
-    <a class="btn" href="tel:+4915156023181">0151 56023181</a>
-  </div>
+<div class="w bu">
+  <div class="kicker">Anfrage</div>
+  <h1 style="margin-top:12px">Feier anfragen</h1>
+  <p class="lead">Tippen Sie kurz ein, worum es geht. Danach schicken Sie die Anfrage per WhatsApp oder E-Mail ab. Sie bekommen von mir ein schriftliches Angebot mit Festpreis.</p>
+
+  <form class="bform" id="bf" novalidate>
+    <label>Ihr Name
+      <input name="name" autocomplete="name" placeholder="Vor- und Nachname">
+    </label>
+    <div class="zwei">
+      <label>Datum der Feier
+        <input name="datum" placeholder="zum Beispiel 17.04.2027">
+      </label>
+      <label>Uhrzeit <small>ungefähr</small>
+        <input name="zeit" placeholder="zum Beispiel 18 bis 24 Uhr">
+      </label>
+    </div>
+    <label>Ort oder Name der Location
+      <input name="ort" placeholder="zum Beispiel Gemeindesaal Alfter">
+    </label>
+    <div class="zwei">
+      <label>Gästezahl <small>ungefähr</small>
+        <input name="gaeste" inputmode="numeric" placeholder="zum Beispiel 60">
+      </label>
+      <label>Was möchten Sie?
+        <select name="art">
+          <option value="">Weiß ich noch nicht</option>
+          <option>Komplett (449 €)</option>
+          <option>Halb (329 €)</option>
+          <option>Nur Licht</option>
+          <option>Nur Ton</option>
+          <option>Technik mieten, selbst abholen</option>
+          <option>Luftaufnahmen mit der Drohne</option>
+        </select>
+      </label>
+    </div>
+    <label>Was ist geplant? <small>Musik, Reden, Tanz, Live-Band</small>
+      <textarea name="plan" placeholder="Zum Beispiel: Reden am Anfang, danach Musik zum Tanzen."></textarea>
+    </label>
+    <p class="bfehler" id="bfehler" role="alert"></p>
+    <div class="cta">
+      <button class="btn gold" type="button" id="bwa">Per WhatsApp senden</button>
+      <button class="btn" type="button" id="bmail">Per E-Mail senden</button>
+    </div>
+    <p class="bhint">Die Angaben bleiben auf Ihrem Gerät. Erst wenn Sie in WhatsApp oder in Ihrer E-Mail-App auf Senden tippen, erreicht mich die Nachricht. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  </form>
+
+  <p class="muted" style="margin-top:34px">Lieber anrufen? <a href="tel:+4915156023181">0151 56023181</a></p>
 </div>
 </main>
 
@@ -46,5 +87,39 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var f = document.getElementById("bf"), fe = document.getElementById("bfehler");
+  function text() {
+    var v = function (n) { return (f.elements[n].value || "").trim(); };
+    var z = ["Hallo David,", "", "ich möchte eine Feier anfragen."];
+    if (v("art")) z.push("Gewünscht: " + v("art"));
+    if (v("datum")) z.push("Datum: " + v("datum"));
+    if (v("zeit")) z.push("Uhrzeit: " + v("zeit"));
+    if (v("ort")) z.push("Ort: " + v("ort"));
+    if (v("gaeste")) z.push("Gäste: ca. " + v("gaeste"));
+    if (v("plan")) z.push("Geplant: " + v("plan"));
+    z.push("", "Viele Grüße", v("name"));
+    return z.join("\n");
+  }
+  function pruefen() {
+    var v = function (n) { return (f.elements[n].value || "").trim(); };
+    if (!v("name") || !v("datum") || !v("ort")) {
+      fe.textContent = "Bitte mindestens Name, Datum und Ort eintragen.";
+      return false;
+    }
+    fe.textContent = "";
+    return true;
+  }
+  document.getElementById("bwa").addEventListener("click", function () {
+    if (!pruefen()) return;
+    window.location.href = "https://wa.me/4915156023181?text=" + encodeURIComponent(text());
+  });
+  document.getElementById("bmail").addEventListener("click", function () {
+    if (!pruefen()) return;
+    window.location.href = "mailto:david.rottschaefer@gmail.com?subject=" + encodeURIComponent("Anfrage Feier am " + f.elements.datum.value.trim()) + "&body=" + encodeURIComponent(text());
+  });
+})();
+</script>
 </body>
 </html>
