@@ -1,2 +1,12 @@
+# Vorschau in WhatsApp und Co. erlauben, Suchmaschinen noch nicht
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
 User-agent: *
 Disallow: /
