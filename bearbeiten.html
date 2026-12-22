@@ -128,9 +128,9 @@ dialog .err{color:#b3261e;min-height:20px;font-size:14px}
         </div>
         <div class="row" style="align-items:center">
           <input type="color" id="tColor" value="#24211c" aria-label="Textfarbe">
-          <button class="sw" data-c="#24211c" style="background:#24211c" aria-label="Dunkel"></button>
-          <button class="sw" data-c="#c48a1e" style="background:#c48a1e" aria-label="Gold"></button>
-          <button class="sw" data-c="#575148" style="background:#575148" aria-label="Grau"></button>
+          <button class="sw" data-c="#1d1d1d" style="background:#1d1d1d" aria-label="Dunkel"></button>
+          <button class="sw" data-c="#f2c200" style="background:#f2c200" aria-label="Gelb"></button>
+          <button class="sw" data-c="#5d5d5d" style="background:#5d5d5d" aria-label="Grau"></button>
           <button class="sw" data-c="#ffffff" style="background:#ffffff" aria-label="Weiß"></button>
           <button id="tColReset">Farbe zurück</button>
         </div>
@@ -335,6 +335,8 @@ function prep() {
 /* ---------- Auswahl ---------- */
 function onClick(e) {
   e.preventDefault();
+  // Die Knöpfe der Seite selbst (Menü, Anfrage senden) sollen im Editor nichts auslösen. Sonst wird das mitgespeichert.
+  e.stopImmediatePropagation();
   if (dragging) return;
   select(pick(e.target));
 }
@@ -738,7 +740,7 @@ $("#file").addEventListener("change", function () {
       var base = insertBase();
       var im = doc.createElement("img");
       im.src = p.url; im.alt = "Foto"; im.setAttribute("width", p.w); im.setAttribute("height", p.h);
-      im.style.cssText = "display:block;width:100%;border-radius:10px;aspect-ratio:4 / 3;object-fit:cover";
+      im.style.cssText = "display:block;width:100%;border-radius:3px;aspect-ratio:4 / 3;object-fit:cover";
       base.parentNode.insertBefore(im, base.nextSibling);
       select(im); im.scrollIntoView({ block: "center", behavior: "smooth" });
     }
@@ -780,6 +782,8 @@ function serialize() {
   Array.prototype.forEach.call(d.querySelectorAll("details[data-ed-open]"), function (n) { n.removeAttribute("open"); n.removeAttribute("data-ed-open"); });
   Array.prototype.forEach.call(d.querySelectorAll("[class='']"), function (n) { n.removeAttribute("class"); });
   Array.prototype.forEach.call(d.querySelectorAll("[style='']"), function (n) { n.removeAttribute("style"); });
+  Array.prototype.forEach.call(d.querySelectorAll(".menu.offen"), function (n) { n.classList.remove("offen"); });
+  Array.prototype.forEach.call(d.querySelectorAll(".menuknopf"), function (n) { n.setAttribute("aria-expanded", "false"); });
   d.classList.remove("gate"); if (!d.getAttribute("class")) d.removeAttribute("class");
   return ("<!DOCTYPE html>\n" + d.outerHTML + "\n").replace(/^(<!DOCTYPE html>\n<html[^>]*>)<head>/, "$1\n<head>").replace(/\s*<\/body><\/html>\n$/, "\n</body>\n</html>\n");
 }

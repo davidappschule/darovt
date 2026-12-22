@@ -118,8 +118,10 @@
   function fehler(t) { fe.textContent = t; if (t) fe.scrollIntoView({ block: "center", behavior: "smooth" }); }
   function pruefen() {
     var v = function (n) { return (f.elements[n].value || "").trim(); };
-    if (!v("name") || !v("datum") || !v("ort")) {
+    var leer = ["name", "datum", "ort"].filter(function (n) { return !v(n); });
+    if (leer.length) {
       fehler("Bitte mindestens Name, Datum und Ort eintragen.");
+      f.elements[leer[0]].focus({ preventScroll: true });
       return false;
     }
     fe.textContent = "";
@@ -133,7 +135,7 @@
     if (!pruefen()) return;
     if (!(f.elements.kontakt.value || "").trim()) { fehler("Bitte Telefon oder E-Mail eintragen, damit ich antworten kann."); return; }
     bd.disabled = true; bd.textContent = "Wird gesendet …";
-    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 30000);
     var body = { betreff: "Anfrage Feier am " + f.elements.datum.value.trim() + " (darovt.de)", kontakt: f.elements.kontakt.value.trim(), anfrage: text() };
     fetch(MAILER, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), signal: ctl.signal })
       .then(function (r) { return r.json(); })
